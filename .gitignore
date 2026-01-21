@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Data - exclude full dataset, keep only samples
+data/*
+!data/README.md
+!data/samples/
+data/samples/*
+!data/samples/*.png
+!data/samples/labels.json
+labels.json
+
+# Exclude other directories not needed for repo
+output_v3/
+output_v4/
+checkpoints/
+src/
+
+# Exclude large model files in output_v5 (available via Google Drive)
+output_v5/*.h5
+
+# Exclude markdown documentation files (keeping only main README.md and SETUP.md)
+ADDITIONAL_FIXES.md
+CHANGES_SUMMARY.md
+FINAL_FIXES_SUMMARY.md
+FIXES_APPLIED.md
+FIXES_NEEDED.md
+README_1.md
+
+# Exclude test files
+test_cell.py
+demo_text.png
+
+# Keep these important files/folders:
+# - vietnamese_address_handwritting_ocr.ipynb
+# - output_v5/
+# - augmentation/
+# - SETUP.md
+# - pyproject.toml
+# - requirements.txt
+# - uv.lock
