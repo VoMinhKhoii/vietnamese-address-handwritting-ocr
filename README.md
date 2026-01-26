@@ -172,13 +172,7 @@ The bidirectional flow ensures the model "looks ahead" before committing to a pr
 
 #### Motivation: The Information Bottleneck Problem
 
-While the stacked BiLSTMs effectively model local sequential transitions and temporal continuity in handwriting, they rely on a **fixed-size hidden state** that creates an **information bottleneck** for longer sequences like full addresses.
-
-Vietnamese addresses have a strict **semantic hierarchy**:
-
-```
-Street → Ward → District → City/Province
-```
+While BiLSTMs handle local stroke transitions, the Self-Attention layer resolves **global visual ambiguities**. For example, inconsistent handwriting styles (slant, pressure) are easier to normalize when the model can compare the start of the line to the end of the line instantly.
 
 Example: "Số 42 Đặng Thị Nhu, Phường Nguyễn Thái Bình, Quận 1, TP Hồ Chí Minh"
 
