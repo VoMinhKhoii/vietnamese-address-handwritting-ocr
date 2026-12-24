@@ -41,13 +41,15 @@ Three seeds per change, greedy decoding, mean ± standard deviation:
 | Baseline (Adam, plateau schedule) | 2.71% ± 0.09 | 35% | |
 | Input 2400 px wide | 2.81% ± 0.17 | 35% | No gain, and 25% slower |
 
+Stronger augmentation adds random slant, width squeeze, slow warping and stroke thickness changes on top of the normal augmentation in `data.py`. That code is not included here.
+
 One run each, seed 42, where the baseline scored 2.62%:
 
 | Setting | CER |
 |---|---|
 | Learning rate 0.00025 / 0.001 (baseline 0.0005) | 2.71% / 3.68% |
 | Dropout 0.1 / 0.3 (baseline 0.2) | 2.56% / 2.82% |
-| Augmentation strength 0.5x / 1x / 1.5x | 2.84% / 2.75% / 2.35% |
+| Stronger augmentation at 0.5x / 1x / 1.5x (baseline off) | 2.84% / 2.75% / 2.35% |
 | Channels halved again, no attention (1.73M) | 2.82% |
 
 Only the 0.001 learning rate is clearly worse. The other gaps are about as large as the difference between seeds.
