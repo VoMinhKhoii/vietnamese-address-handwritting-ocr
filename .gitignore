@@ -57,6 +57,10 @@ src/
 # Exclude large model files in output_v5 (available via Google Drive)
 output_v5/*.h5
 
+# PyTorch: unzipped dataset and training output
+vn_handwritten_images/
+runs/
+
 # Exclude markdown documentation files (keeping only main README.md and SETUP.md)
 ADDITIONAL_FIXES.md
 CHANGES_SUMMARY.md
