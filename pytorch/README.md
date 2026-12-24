@@ -7,7 +7,7 @@ This is the best recipe from 22 training runs in December 2026. It has a quarter
 | Greedy | 2.46% | 9.29% | 39.8% |
 | Beam search + language model | **1.91%** | **7.03%** | **48.4%** |
 
-These are validation scores on 93 images. The 92 test images have not been scored.
+These are validation scores on 93 images. Greedy CER can come out as 2.48% on other PyTorch versions, a difference of one character. The 92 test images have not been scored.
 
 ## Run it
 
@@ -52,7 +52,7 @@ One run each, seed 42, where the baseline scored 2.62%:
 
 Only the 0.001 learning rate is clearly worse. The other gaps are about as large as the difference between seeds.
 
-Decoding helped more than any training change. Across 8 trained models (4 recipes, 2 seeds each), the language model lowered CER every time, from 2.63% to 2.12% on average, and exact addresses rose from 38% to 46%. Beam search without the language model changed nothing. House numbers did not improve: 60 images had a wrong digit before and 63 after.
+Decoding helped more than any training change. Across 8 trained models (4 recipes, 2 seeds each), the language model lowered CER every time, from 2.63% to 2.12% on average, and exact addresses rose from 38% to 46%. Beam search without the language model barely moved CER (2.61%). Digits did not improve: of 744 predictions, 60 had a wrong digit somewhere in the address before and 63 after.
 
 ## Limits
 
@@ -60,3 +60,4 @@ Decoding helped more than any training change. Across 8 trained models (4 recipe
 - One stronger-augmentation run scored lower than the shipped weights (1.81% with the language model). It was not chosen because its recipe varied more between seeds.
 - The notebook's 4.55% validation CER used a different split and the buggy decoder, so the two numbers are not directly comparable.
 - Cosine, stronger augmentation and no attention were only tested separately.
+- The list of 140 characters comes from all 1,838 labels. One of them, ":", appears only in a test address.
