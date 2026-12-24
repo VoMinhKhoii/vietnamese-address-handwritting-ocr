@@ -365,6 +365,10 @@ The model converges steadily with early stopping preventing overfitting.
 - **WER ~15%**: Most errors are minor (e.g., missing diacritics, confusing "Quận" vs "Quân")
 - The gap between CER and WER indicates errors cluster at word boundaries, not uniformly across characters
 
+### Smaller PyTorch version
+
+A 5.2M-parameter PyTorch rebuild reaches 1.91% CER on its own 93-image validation split. [pytorch/README.md](pytorch/README.md) has the code, weights and experiment results. The rest of this page describes the original 20M-parameter TensorFlow model.
+
 ---
 
 ## Quick Start
